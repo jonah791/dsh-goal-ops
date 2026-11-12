@@ -65,6 +65,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'goal_abandon',
+    deferLoading: true,
     description: '放弃当前 goal（不改 DSH 核心包：以 goals.block + blockedReason.code=\'abandoned\' 承载「主动放弃」语义）。判据：phase 变 blocked 后自动续跑停止（driver 对 phase !== \'active\' 直接 return），且已 disarm；放弃原因写入 blockedReason.message，code=\'abandoned\' 与核心的 model-reported / round-limit 可区分。放弃可反悔 —— 核心 update_goal action=resume 接受 blocked。',
     parameters: {
       reason: { type: 'string', required: true, description: '放弃原因（必填，写入 blockedReason.message）' },
